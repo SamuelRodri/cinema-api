@@ -1,4 +1,5 @@
 ﻿using Cinema.Api.Contracts.Screenings;
+using Cinema.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Cinema.Api.Controllers;
@@ -7,8 +8,11 @@ namespace Cinema.Api.Controllers;
 [Route("[controller]")]
 public class ScreeningController : ControllerBase
 {
+    private IScreeningService _screeningService;
+
+
     [HttpPost(Name = "ScheduleScreening")]
-    public IActionResult ScheduleScreening(ScheduleScreeningRequest request)
+    public async Task<ActionResult<ScheduleScreeningResponse>> ScheduleScreening(ScheduleScreeningRequest request)
     {
         // Implementation for scheduling a screening
         return Ok();

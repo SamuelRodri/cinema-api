@@ -6,5 +6,4 @@ public class Film
     public required string Title { get; set; }
     public int Duration { get; set; }
     public required string Synopsis { get; set; }
-
 }
