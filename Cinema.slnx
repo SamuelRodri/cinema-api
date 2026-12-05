@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Cinema.Domain/Cinema.Domain.csproj" Id="198c586e-7a3c-41dc-82a3-1cc41a595560" />
   <Project Path="src/Cinema.Api/Cinema.Api.csproj" />
 </Solution>
