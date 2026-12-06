@@ -1,6 +1,12 @@
-﻿namespace Cinema.Api.Contracts.Screenings;
+﻿using Cinema.Application.Contracts.Films;
 
-public abstract record ScheduleScreeningResponse
-{
-    
-}
+namespace Cinema.Api.Contracts.Screenings;
+
+
+public record ScheduleScreeningResponse(
+    int ScreeningId,
+    int AuditoriumId,
+    FilmSummaryResponse Film,
+    DateTime StartTime,
+    DateTime EndTime
+);

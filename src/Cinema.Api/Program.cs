@@ -1,6 +1,8 @@
 using Cinema.Application.Services;
 using Cinema.Infrastructure.Data;
+using Cinema.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,12 +19,25 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddDbContext<CinemaDbContext>(options => options.UseSqlServer(connectionString));
 
+builder.Services.AddScoped<IAuditoriumRepository, AuditoriumRepository>();
+builder.Services.AddScoped<IFilmRepository, FilmRepository>();
+builder.Services.AddScoped<IScreeningRepository, ScreeningRepository>();
+
+builder.Services.AddOpenApi(options =>
+{
+    options.OpenApiVersion = OpenApiSpecVersion.OpenApi3_0;
+});
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "Cinema API v1");
+    });
 }
 
 app.UseHttpsRedirection();

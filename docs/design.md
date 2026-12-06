@@ -182,10 +182,13 @@ The system calculates the end time using the film's running time
 ```json
 {
 	"id": 42,
-	"filmId": 12,
 	"auditoriumId": 3,
 	"startsAt": "2026-11-30T18:00:00Z",
-	"endsAt": "2026-12-05T20:00:00Z"
+	"endsAt": "2026-12-05T20:00:00Z",
+	"film": {
+      "id": 12,
+      "title": "The Last Lighthouse"
+    }
 }
 ```
 
@@ -218,9 +221,13 @@ The system calculates the end time using the film's running time
 [
   {
     "id": 42,
-    "filmTitle": "Interstellar",
+	"auditoriumId": 12,
     "startsAt": "2026-12-05T18:00:00Z",
-    "endsAt": "2026-12-05T20:49:00Z"
+    "endsAt": "2026-12-05T20:49:00Z",
+	"film": {
+      "id": 12,
+      "title": "The Last Lighthouse"
+    }
   }
 ]
 ```
@@ -251,7 +258,11 @@ The system calculates the end time using the film's running time
     "id": 42,
     "filmTitle": "Interstellar",
     "startsAt": "2026-12-05T18:00:00Z",
-    "endsAt": "2026-12-05T20:49:00Z"
+    "endsAt": "2026-12-05T20:49:00Z",
+	"film": {
+      "id": 12,
+      "title": "The Last Lighthouse"
+    }
 }
 ```
 
@@ -310,7 +321,10 @@ Omitted fields keep their current values. The system calculates `endsAt` from th
 ```json
 {
     "id": 42,
-    "filmTitle": "Interstellar",
+	"film": {
+      "id": 12,
+      "title": "The Last Lighthouse"
+    }
     "startsAt": "2027-12-05T18:00:00Z",
     "endsAt": "2027-12-05T20:49:00Z"
 }

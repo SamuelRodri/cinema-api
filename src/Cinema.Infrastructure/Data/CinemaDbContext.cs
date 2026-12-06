@@ -12,4 +12,5 @@ public class CinemaDbContext : DbContext
     public DbSet<Screening> Screenings { get; set; }
     public DbSet<Film> Films { get; set; }
     public DbSet<Auditorium> Auditoriums { get; set; }
+    public DbSet<Ticket> Tickets { get; set; }
 }

@@ -4,3 +4,4 @@ GET {{Cinema.Api_HostAddress}}/GetScreenings
 Accept: application/json
 
 ###
+POST {{Cinema.Api_HostAddress}}/ScheduleScreening

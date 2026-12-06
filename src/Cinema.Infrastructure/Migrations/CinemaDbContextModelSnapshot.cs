@@ -109,7 +109,7 @@ namespace Cinema.Infrastructure.Migrations
 
                     b.HasIndex("ScreeningId");
 
-                    b.ToTable("Ticket");
+                    b.ToTable("Tickets");
                 });
 
             modelBuilder.Entity("Cinema.Domain.Entities.Screening", b =>
