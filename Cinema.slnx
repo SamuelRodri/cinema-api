@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/Cinema.IntegrationTests/Cinema.IntegrationTests.csproj" />
+  </Folder>
   <Project Path="src/Cinema.Api/Cinema.Api.csproj" />
   <Project Path="src/Cinema.Application/Cinema.Application.csproj" />
   <Project Path="src/Cinema.Domain/Cinema.Domain.csproj" />

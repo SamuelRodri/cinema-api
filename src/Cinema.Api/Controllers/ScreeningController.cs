@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Cinema.Api.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("screenings")]
 public class ScreeningController : ControllerBase
 {
     private readonly IScreeningService _screeningService;
@@ -53,6 +53,14 @@ public class ScreeningController : ControllerBase
         {
             var response = await _screeningService.GetScreeningsAsync(auditoriumId, dateTime);
             return Ok(response);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (AuditoriumNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
         catch (Exception ex)
         {
